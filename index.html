@@ -117,14 +117,14 @@ Explain the report in plain English. Cite the first line worth checking and why.
 <section class="wrap chapter" id="research">
 <div class="preface">
 <h2>Lean Doctor in research</h2>
-<p>At <a href="https://github.com/barislabs">BarisLabs</a>, we use Lean Doctor to trace build failures while formalising mathematics. Here’s what that looks like in practice.</p>
+<p>At <a href="https://github.com/barislabs">BarisLabs</a>, we use Lean Doctor to trace build failures while formalising mathematics. We tested the agent prompt on a proof that failed because of a single character.</p>
 </div>
 <div>
 <h3>Three errors. One stray <code>x</code>.</h3>
 <p>In a test on a real linear algebra build, the first error just said “build failed”. Lean Doctor pointed past it to log line 24. A coding agent checked that line in the original log and traced the failure to an unknown <code>x</code> on <a href="https://github.com/jegrab/linear-algebra-in-lean/blob/4280b526a32adfeb21b08f963a3b6eb36afd6987/LinearAlgebraInLean/VectorSpace/FundamentalTheoremOnHomomorphisms.lean#L70">line 70 of the proof</a>.</p>
-<p>We’d tested that diagnosis independently. Removing the extra <code>x</code> let the module build twice.</p>
+<p>In a separate check, we removed just that <code>x</code>. The module built successfully twice.</p>
 <h3>Inside two BarisLabs projects</h3>
-<p>Which numbers can’t be written as a sum of eight binary cubes? The answer is a list of <strong>26,778 exceptions</strong>. As we converted the <a href="https://github.com/barislabs/binary-cubes">binary cubes proofs</a> into modules, Lean Doctor grouped the build errors so we could review Lean’s messages about private helper definitions together.</p>
+<p>Which numbers can’t be written as a sum of at most eight binary cubes? The answer is a list of <strong>26,778 exceptions</strong>. As we converted the <a href="https://github.com/barislabs/binary-cubes">binary cubes proofs</a> into modules, Lean Doctor grouped the build errors so we could review Lean’s messages about private helper definitions together.</p>
 <p>For <a href="https://github.com/barislabs/langtons-ant-highway-certificates">Langton’s ant</a>, we used Lean Doctor to check saved build logs for errors while investigating how changes to the starting pattern affect the ant’s path.</p>
 <details><summary>Explore four BarisLabs preprints that used Lean Doctor</summary><div class="papers"><a href="https://hexagonmath.org/abs/2612.06208v1"><small>2612.06208</small><span>Repeated nonzero final digits of squares</span><b aria-hidden="true">&#8599;</b></a>
 <a href="https://hexagonmath.org/abs/2612.06206v1"><small>2612.06206</small><span>Exact exceptions for sums of eight and nine binary cubes</span><b aria-hidden="true">&#8599;</b></a>
