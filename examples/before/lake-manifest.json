@@ -1,0 +1,13 @@
+{
+  "version": "1.2.0",
+  "name": "Demo",
+  "packages": [
+    {
+      "name": "Atlas", "type": "git", "inherited": false,
+      "url": "https://example.invalid/atlas", "inputRev": "main",
+      "rev": "1111111111111111111111111111111111111111"
+    },
+    {"name": "LocalTools", "type": "path", "dir": "../tools", "inherited": false},
+    {"name": "OldNotes", "type": "path", "dir": "notes", "inherited": true}
+  ]
+}

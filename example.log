@@ -1,0 +1,4 @@
+error: Demo/First.lean:12:4: Numeric projections are disallowed.
+error: Demo/Second.lean:7:2: Numeric projections are disallowed.
+error: Demo/Third.lean:21:9: Type mismatch
+error: build failed

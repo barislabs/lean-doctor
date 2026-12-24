@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<!-- Original Lean Doctor mark. Apache-2.0. -->
+<rect x="1" y="1" width="38" height="38" rx="10" fill="#59E3C1"/>
+<path d="M11 8H23L29 14V32H11V8ZM23 8V14H29" stroke="#092922" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M15 23L19 27L26 19" stroke="#092922" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

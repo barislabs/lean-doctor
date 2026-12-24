@@ -1,0 +1,91 @@
+<div align="center">
+
+<img src="ui/mark.svg" width="64" alt="">
+
+# Lean Doctor
+
+**A local reader for failed Lean 4 and Lake builds**
+
+[Download 1.0.0](https://github.com/barislabs/lean-doctor/releases/download/v1.0.0/lean-doctor-1.0.0.zip) · [Website](https://barislabs.github.io/lean-doctor/) · [Guide](ADVANCED.md) · [Report a bug](https://github.com/barislabs/lean-doctor/issues/new)
+
+Python 3.10+ &nbsp; / &nbsp; Standard library &nbsp; / &nbsp; Apache 2.0
+
+</div>
+
+A missing file can lead to a dozen failed imports. Lean Doctor groups
+related diagnostics, points back to the original lines and suggests what
+to check first. Open a saved log in your browser or get a Markdown report
+in the terminal. You can use either without installing Lean or Docker.
+
+[![The missing file in a sample Lake log, two linked import failures and a separate type mismatch](https://raw.githubusercontent.com/barislabs/lean-doctor/gh-pages/reader.png)](https://barislabs.github.io/lean-doctor/)
+
+## Quick start
+
+Download and extract the [release ZIP](https://github.com/barislabs/lean-doctor/releases/latest).
+With Python 3.10 or later installed, open the extracted folder.
+
+On Windows double-click [Lean Doctor.cmd](Lean%20Doctor.cmd). On any
+supported system, open a terminal in this directory and run
+
+    python -B workspace.py
+
+Use `python3` if that is your Python 3 command. Leave the terminal open.
+
+1. Choose **Try an example → Missing file**. The first check points to log
+   line 3. Line 4 names the missing file. The failed imports at 5 and 6
+   may follow from it.
+2. Search for `origin`. The two type mismatches start alike, but this one
+   is on line 9. Select **View in build log** and press Escape to return.
+3. Use **Open log** to choose a saved UTF-8 file or paste output. Include
+   the lines before the final failure. A bare build status gives no cause.
+4. **Export report** starts with redaction on. Check the preview before
+   sharing. The browser sends selected text to Python on this computer.
+
+Refresh to clear the session. Choose **Help → Stop local server** or
+press Ctrl+C in the terminal when finished.
+
+## Use the terminal
+
+    python -B lean_doctor.py example.log
+    python -B lean_doctor.py examples/update.log --project examples/project --trace
+    python -B lean_doctor.py examples/update.log --baseline examples/previous.log --redact
+
+Substitute your saved log for the example path. The command prints Markdown.
+Exit code zero means Lean Doctor produced a report. Check the original build
+for its actual result. A matching path cannot prove the cause of a failure.
+
+## Used in BarisLabs research
+
+During [binary-cubes module conversion](https://github.com/barislabs/binary-cubes/blob/e21209c028487070f7fc5aecd09d8539588d0920/README.md),
+Lean Doctor grouped messages in saved Lake logs. Lean's own diagnostics
+identified private definitions, and Lean checked the proofs.
+
+Four public Hexagon preprints list Lean Doctor among the tools used by
+BarisLabs. These records describe our own workflow.
+
+- [Repeated nonzero final digits of squares](https://hexagonmath.org/abs/2612.06208v1)
+- [Exact exceptions for sums of eight and nine binary cubes](https://hexagonmath.org/abs/2612.06206v1)
+- [The lower density of sums of three binary squares](https://hexagonmath.org/abs/2612.06196v1)
+- [Pointwise estimates for sums of four binary squares](https://hexagonmath.org/abs/2612.06197v1)
+
+## Scope and privacy
+
+Lean Doctor reads the files you select. It runs a local server on the
+loopback interface. It does not upload logs, run project code, edit proofs
+or verify that a build passed. Suggested links between errors can be wrong.
+Check the original output and review redactions before sharing a report.
+
+## More help
+
+- [Project checks, coding agents and Windows encoding](ADVANCED.md)
+- [What is included in 1.0](CHANGELOG.md)
+- [Project and example credits](ATTRIBUTION.md)
+- [Running the tests and contributing](CONTRIBUTING.md)
+- [Example bug report](BUG_REPORT.md)
+
+## Licence
+
+The Lean Doctor reader, accompanying documentation, synthetic examples and
+tests in this distribution are licensed under the [Apache License, Version 2.0](LICENSE)
+(`Apache-2.0`). See the [project notice](NOTICE) and [credits](ATTRIBUTION.md).
+This licence does not cover user input, selected projects or external tools.

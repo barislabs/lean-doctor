@@ -1,0 +1,11 @@
+info: Atlas: checking out revision '2222222222222222222222222222222222222222'
+warning: Demo/Chart.lean:7:2: `Atlas.plot` has been deprecated: Use `Atlas.draw` instead
+error: no such file or directory (error code: 2)
+  file: .lake/packages/Atlas/Atlas/Legacy.lean
+error: Demo/Map.lean: bad import 'Atlas.Legacy'
+error: Demo/Routes.lean: bad import 'Demo.Map'
+error: Demo/Chart.lean:15:8: Type mismatch
+  samplePoint
+error: Demo/Chart.lean:21:8: Type mismatch
+  origin
+error: build failed

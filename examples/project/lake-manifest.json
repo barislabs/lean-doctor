@@ -1,0 +1,8 @@
+{
+  "version": "1.2.0",
+  "name": "Demo",
+  "packages": [
+    {"name": "Atlas", "type": "git", "inherited": false,
+     "inputRev": "main", "rev": "2222222222222222222222222222222222222222"}
+  ]
+}
