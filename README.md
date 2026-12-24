@@ -71,11 +71,11 @@ Lean Doctor reads your files locally. It doesn’t upload logs, execute project 
 
 Check the redacted preview before sharing. A [coding agent](ADVANCED.md#using-a-coding-agent) may send data to its provider and can still read files it has access to.
 
-## Lean Doctor in research
+## How we use Lean Doctor at BarisLabs
 
-In a test on a real linear algebra build, Lean Doctor skipped past a generic failure message to log line 24. A coding agent checked the original log and identified an unknown `x` on [line 70 of the proof](https://github.com/jegrab/linear-algebra-in-lean/blob/4280b526a32adfeb21b08f963a3b6eb36afd6987/LinearAlgebraInLean/VectorSpace/FundamentalTheoremOnHomomorphisms.lean#L70). In a separate check, removing the stray `x` let the module build twice.
+When we split our [binary cubes proofs](https://github.com/barislabs/binary-cubes) into modules, Lean Doctor grouped related compiler messages. We checked the original Lean output to see which helper definitions were private.
 
-At BarisLabs we used Lean Doctor to group compiler messages while converting the [binary cubes proofs](https://github.com/barislabs/binary-cubes) into modules and to check saved build logs for [Langton’s ant](https://github.com/barislabs/langtons-ant-highway-certificates). [See the research and preprints](https://barislabs.github.io/lean-doctor/#research).
+We also used Lean Doctor to review saved build logs for [Langton’s ant](https://github.com/barislabs/langtons-ant-highway-certificates). [Research projects and preprints](https://barislabs.github.io/lean-doctor/#research)
 
 ## More help
 
