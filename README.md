@@ -60,6 +60,10 @@ During [binary-cubes module conversion](https://github.com/barislabs/binary-cube
 Lean Doctor grouped messages in saved Lake logs. Lean's own diagnostics
 identified private definitions, and Lean checked the proofs.
 
+The [Langton’s ant highway certificates](https://github.com/barislabs/langtons-ant-highway-certificates/blob/ebb5b09244b13c6e8849e772ab091ed8f167347a/README.md)
+project used Lean Doctor to review saved Lake logs for errors. It is optional
+for reproduction. See the [workflow note](https://github.com/nasqret/langton/issues/1#issuecomment-8038784109).
+
 Four public Hexagon preprints list Lean Doctor among the tools used by
 BarisLabs. These records describe our own workflow.
 
