@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean Doctor — Read failed Lean 4 builds locally</title>
+<meta name="description" content="Open a saved Lean 4 or Lake log. Follow possible import cascades, inspect compiler evidence and export a redacted report. A local Python reader from BarisLabs.">
+<meta name="theme-color" content="#10171a">
+<meta property="og:title" content="Lean Doctor · BarisLabs">
+<meta property="og:description" content="Find the first useful clue in a failed Lean build.">
+<meta property="og:image" content="https://barislabs.github.io/lean-doctor/reader.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="logo" href="#"><img src="mark.svg" width="34" height="34" alt="">Lean Doctor</a>
+<a class="wide" href="#guide">Quick start</a><a class="wide" href="#research">Research</a>
+<a class="git" href="https://github.com/barislabs/lean-doctor">GitHub ↗</a></nav></header>
+<main>
+<section class="intro">
+<div class="tag"><span></span> BarisLabs &nbsp; / &nbsp; Lean 4 &nbsp; / &nbsp; v1.0.0</div>
+<h1>Build failed.<br><em>Where do you start?</em></h1>
+<p>Open a saved Lean or Lake log. See which errors might be connected, then jump to the exact lines behind each suggestion.</p>
+<div class="actions"><a class="button" href="https://github.com/barislabs/lean-doctor/releases/download/v1.0.0/lean-doctor-1.0.0.zip">Download Lean Doctor <span>↓</span></a><a href="#guide">Quick start ↓</a></div>
+<small>Python 3.10+ &nbsp; · &nbsp; No packages to install &nbsp; · &nbsp; Runs locally</small>
+</section>
+<figure><a href="reader.png" aria-label="Open full-size screenshot"><img src="reader.png" width="1280" height="782" alt="Lean Doctor links a missing file on log line 4 to two later import errors while keeping type mismatches separate."></a>
+<figcaption><b>Inside the example</b>One missing file. Two failed imports. A separate type mismatch.</figcaption></figure>
+<section class="steps" aria-label="Reading the example">
+<article><strong>01 &nbsp; / &nbsp; Follow the evidence</strong><h2>Start at line 3.</h2><p>Lake says a file is missing. The next line supplies the path. Before editing the imports on lines 5 and 6, check whether the file moved.</p></article>
+<article><strong>02 &nbsp; / &nbsp; Compare occurrences</strong><h2>Keep the details.</h2><p>Two messages say “Type mismatch”. Search for <code>origin</code> to open the second occurrence and see the expression that failed.</p></article>
+<article><strong>03 &nbsp; / &nbsp; Share a report</strong><h2>Choose what leaves.</h2><p>Read the evidence on your computer. Export a Markdown report with redaction enabled and review the preview before sharing it.</p></article>
+</section>
+<section id="guide"><div class="guide"><div><strong>Quick start</strong><h2>Try the included log.</h2><p>Extract the ZIP. Open a terminal in the folder and run the first command. On Windows you can also double-click <code>Lean Doctor.cmd</code>.</p>
+<p>Choose <b>Try an example → Missing file</b>. The browser connects to a Python server on your computer. No Lean installation is needed.</p>
+<a href="https://github.com/barislabs/lean-doctor/blob/main/ADVANCED.md">Read the full guide ↗</a></div>
+<div class="terminal"><strong>Local browser</strong><pre>python -B workspace.py</pre><strong>Terminal report</strong><pre>python -B lean_doctor.py example.log</pre><p>Use <code>python3</code> if that is your Python 3 command.</p></div></div></section>
+<section id="research">
+<strong>Research &nbsp; / &nbsp; BarisLabs</strong><h2>In the proof workflow.</h2>
+<div class="story"><p>While converting the <a href="https://github.com/barislabs/binary-cubes/blob/e21209c028487070f7fc5aecd09d8539588d0920/README.md">binary-cubes project ↗</a> to Lean modules, we used Lean Doctor to group compiler messages. Lean’s diagnostics identified private definitions. Lean checked the proofs.</p>
+<p>On <a href="https://github.com/barislabs/langtons-ant-highway-certificates/blob/ebb5b09244b13c6e8849e772ab091ed8f167347a/README.md">Langton’s ant highway certificates ↗</a>, we checked saved Lake logs for errors. The <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8038784109">project discussion ↗</a> describes the workflow. Lean Doctor is optional for reproduction.</p></div>
+<h3>Four preprints on Hexagon</h3><p>These BarisLabs papers credit Lean Doctor in their tool declarations. They document our own use before the 1.0 release.</p>
+<div class="papers"><a href="https://hexagonmath.org/abs/2612.06208v1"><small>2612.06208</small><span>Repeated nonzero final digits of squares</span><b>&#8599;</b></a>
+<a href="https://hexagonmath.org/abs/2612.06206v1"><small>2612.06206</small><span>Exact exceptions for sums of eight and nine binary cubes</span><b>&#8599;</b></a>
+<a href="https://hexagonmath.org/abs/2612.06196v1"><small>2612.06196</small><span>The lower density of sums of three binary squares</span><b>&#8599;</b></a>
+<a href="https://hexagonmath.org/abs/2612.06197v1"><small>2612.06197</small><span>Pointwise estimates for sums of four binary squares</span><b>&#8599;</b></a></div>
+</section>
+</main>
+<footer><a class="logo" href="#"><img src="mark.svg" width="28" height="28" alt="">Lean Doctor</a><span>By <a href="https://github.com/barislabs">BarisLabs</a></span><a href="https://github.com/barislabs/lean-doctor/blob/main/LICENSE">Apache 2.0</a><a href="https://github.com/barislabs/lean-doctor/issues">Issues ↗</a></footer>
+</body></html>
