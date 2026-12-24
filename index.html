@@ -23,7 +23,7 @@
 <section class="intro wrap" aria-labelledby="title">
 <div>
 <h1 id="title">Lean Doctor</h1>
-<p>Which error should you check first? Give your coding agent a Lean 4 build log and one prompt. It downloads Lean Doctor, verifies the download and explains the errors in plain English.</p>
+<p>Lean Doctor groups related errors in a saved Lean 4 build log and shows where they appear in the original output. Copy the prompt below to have your coding agent set up Lean Doctor and explain where to start.</p>
 <div class="actions"><button class="start" type="button" hidden>Copy agent prompt</button><a class="download" href="https://github.com/barislabs/lean-doctor/releases/download/v1.0.2/lean-doctor-1.0.2.zip"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download v1.0.2</a>
 </div>
 <div role="status"></div><small><a href="#agents">Read the prompt</a> · Free and open source · Python 3.10+</small>
@@ -32,13 +32,13 @@
 </section>
 
 <section class="wrap chapter" id="agents">
-<div class="preface"><h2>From log to explanation</h2>
+<div class="preface"><h2>Use Lean Doctor with your agent</h2>
 <p>Paste the prompt into your coding agent and attach your saved build log. If the error output is already in the chat, your agent can use that.</p>
 <p><strong>Just exploring?</strong> Add “Show me a demo” to the prompt. Your agent will use a sample log.</p>
 <p class="method">Your agent needs download access and a computer with Python 3.10+ where it can run commands. It may ask for permission.</p>
 </div><div>
 <div class="card"><div class="cap"><strong>Lean Doctor 1.0.2</strong><button type="button" hidden>Copy prompt</button></div>
-<p>Checks the download against its SHA-256 checksum, runs the reader in a temporary folder and suggests one next step. The prompt tells your agent to leave your project untouched.</p>
+<p>The prompt asks your agent to verify the download, run Lean Doctor in a temporary folder and suggest what to check next without editing your project.</p>
 <span role="status"></span><details id="full"><summary>Read the full prompt</summary><div class="prompt">Use Lean Doctor to explain my failed Lean 4 build. Handle setup for me.
 
 Use the saved Lean or Lake log I selected or attached. If I already gave you the build output, save only that text as a temporary UTF-8 log. Otherwise ask me for the log. If I ask for a demo, use the bundled examples/update.log instead and label it as a sample.
@@ -70,7 +70,7 @@ Explain the report in plain English. Cite the first line worth checking and why.
 <div class="explanations" aria-live="polite">
 <div class="note file"><p>Lean can’t find <code>Legacy.lean</code>. Check the path on line 4 first. The missing file could explain both failed imports below.</p></div>
 <div class="note imports"><p><code>Routes</code> imports <code>Map</code>, which imports <code>Atlas.Legacy</code>. Once the file is back, rebuild to see which errors remain.</p></div>
-<div class="note types"><p>Same message, different expressions. Check <code>samplePoint</code> and <code>origin</code> separately. The log shows no link to the missing file.</p></div>
+<div class="note types"><p>Both errors say “Type mismatch”. Check <code>samplePoint</code> and <code>origin</code> separately. The log shows no link to the missing file.</p></div>
 </div></div>
 <div class="listing" role="group" aria-label="Bundled example, lines 3 to 10">
 <div class="line"><span aria-hidden="true">3</span><code><b>error:</b> no such file or directory (error code: 2)</code></div>
@@ -102,7 +102,7 @@ Explain the report in plain English. Cite the first line worth checking and why.
 </div></section>
 
 <section class="wrap chapter" id="evidence">
-<div class="preface"><h2>Shorter reports, with the source lines</h2>
+<div class="preface"><h2>Report length and coverage</h2>
 <p>We ran Lean Doctor 1.0.0 on 100 selected GitHub issues. The input included the authors’ explanations and Markdown as well as build logs.</p></div>
 <div>
 <figure>
@@ -116,21 +116,19 @@ Explain the report in plain English. Cite the first line worth checking and why.
 </div></section>
 <section class="wrap chapter" id="research">
 <div class="preface">
-<h2>Lean Doctor in research</h2>
-<p>At <a href="https://github.com/barislabs">BarisLabs</a>, we use Lean Doctor to trace build failures while formalising mathematics. We tested the agent prompt on a proof that failed because of a single character.</p>
+<h2>How we use Lean Doctor at BarisLabs</h2>
+<p>When a Lean build fails, we use the report to decide which compiler messages to read first. We follow the line references back to the original log before changing a proof.</p>
 </div>
 <div>
-<h3>Three errors. One stray <code>x</code>.</h3>
-<p>In a test on a real linear algebra build, the first error just said “build failed”. Lean Doctor pointed past it to log line 24. A coding agent checked that line in the original log and traced the failure to an unknown <code>x</code> on <a href="https://github.com/jegrab/linear-algebra-in-lean/blob/4280b526a32adfeb21b08f963a3b6eb36afd6987/LinearAlgebraInLean/VectorSpace/FundamentalTheoremOnHomomorphisms.lean#L70">line 70 of the proof</a>.</p>
-<p>In a separate check, we removed just that <code>x</code>. The module built successfully twice.</p>
-<h3>Inside two BarisLabs projects</h3>
-<p>Which numbers can’t be written as a sum of at most eight binary cubes? The answer is a list of <strong>26,778 exceptions</strong>. As we converted the <a href="https://github.com/barislabs/binary-cubes">binary cubes proofs</a> into modules, Lean Doctor grouped the build errors so we could review Lean’s messages about private helper definitions together.</p>
-<p>For <a href="https://github.com/barislabs/langtons-ant-highway-certificates">Langton’s ant</a>, we used Lean Doctor to check saved build logs for errors while investigating how changes to the starting pattern affect the ant’s path.</p>
-<details><summary>Explore four BarisLabs preprints that used Lean Doctor</summary><div class="papers"><a href="https://hexagonmath.org/abs/2612.06208v1"><small>2612.06208</small><span>Repeated nonzero final digits of squares</span><b aria-hidden="true">&#8599;</b></a>
+<h3>Binary cubes</h3>
+<p>While splitting our <a href="https://github.com/barislabs/binary-cubes">binary cubes proofs</a> into modules, we used Lean Doctor to group related compiler messages. The original Lean messages identified which helper definitions were private.</p>
+<h3>Langton’s ant</h3>
+<p>We used Lean Doctor to review saved build logs for the <a href="https://github.com/barislabs/langtons-ant-highway-certificates">highway certificates</a> project. The <a href="https://github.com/nasqret/langton/issues/1#issuecomment-8038784109">project discussion</a> describes how we used it.</p>
+<details><summary>Four BarisLabs preprints that list Lean Doctor</summary><div class="papers"><a href="https://hexagonmath.org/abs/2612.06208v1"><small>2612.06208</small><span>Repeated nonzero final digits of squares</span><b aria-hidden="true">&#8599;</b></a>
 <a href="https://hexagonmath.org/abs/2612.06206v1"><small>2612.06206</small><span>Exact exceptions for sums of eight and nine binary cubes</span><b aria-hidden="true">&#8599;</b></a>
 <a href="https://hexagonmath.org/abs/2612.06196v1"><small>2612.06196</small><span>The lower density of sums of three binary squares</span><b aria-hidden="true">&#8599;</b></a>
 <a href="https://hexagonmath.org/abs/2612.06197v1"><small>2612.06197</small><span>Pointwise estimates for sums of four binary squares</span><b aria-hidden="true">&#8599;</b></a></div></details></div></section>
-<div class="wrap ending"><h2>Ready to check your build?</h2><a href="#agents">Get the agent prompt ↑</a></div></main>
+<div class="wrap ending"><h2>Review a saved build log</h2><a href="#agents">Get the agent prompt ↑</a></div></main>
 <footer class="wrap"><span>Lean Doctor &nbsp; / &nbsp; <a href="https://github.com/barislabs">BarisLabs</a></span><a href="https://github.com/barislabs/lean-doctor/blob/main/LICENSE">Apache 2.0</a><a href="https://github.com/barislabs/lean-doctor/issues">Issues</a><a href="#top">Back to top ↑</a></footer>
 
 <script src="agent.js"></script></body></html>
