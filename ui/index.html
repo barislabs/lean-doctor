@@ -12,18 +12,18 @@
 <body>
 <header class="bar">
   <div class="wrap">
-    <a href="#diagnostics" class="brand"><img src="/mark.svg" alt="">Lean Doctor</a>
+    <a href="#diagnostics" class="brand"><img src="/mark.svg" width="38" height="38" alt="">Lean Doctor</a>
     <nav aria-label="Workspace">
-      <a href="#diagnostics" data-icon="pulse">Diagnostics</a>
-      <a href="#log" data-icon="terminal">Build log</a>
-      <a href="#project" data-icon="folder">Project</a>
-      <a href="#changes" data-icon="branch">Changes</a>
-      <a data-viewer href="#verification" data-icon="shield">Verification</a>
+      <a href="#diagnostics">Diagnostics</a>
+      <a href="#log">Build log</a>
+      <a href="#project">Project</a>
+      <a href="#changes">Changes</a>
+      <a data-viewer href="#verification">Verification</a>
     </nav>
     <div class="tools">
-      <span class="local" data-icon="shield">Local only</span>
-      <button class="icon" id="theme" title="Switch theme" aria-label="Switch theme"></button>
-      <button class="icon" id="help" data-icon="help" title="Help" aria-label="Help"></button>
+      <span class="local">Local only</span>
+      <button class="icon" id="theme" title="Switch to dark theme" aria-label="Switch to dark theme"></button>
+      <button class="help" id="help">Help</button>
     </div>
   </div>
 </header>
@@ -40,33 +40,26 @@
   <div id="warning"></div>
   <section id="view" aria-label="Analysis" tabindex="-1"></section>
   <section id="start" aria-labelledby="startTitle">
-    <h1 id="startTitle">Open a build log</h1>
-    <p>Find the first error worth checking in your Lean or Lake output.</p>
-    <div id="intake" class="panel">
-      <div class="logMark" aria-hidden="true">
-        <svg viewBox="0 0 96 80">
-          <!-- Original Lean Doctor log illustration. Apache-2.0. -->
-          <path d="M18 7H58L70 19V72H18Z" class="sheet"/>
-          <path d="M58 7V19H70M27 26H55M27 35H51M27 44H43M27 53H40"/>
-          <path d="M57 39H75L84 48V65L75 74H57L48 65V48Z" class="seal"/>
-          <path d="M56 56L63 63L76 49"/>
-        </svg>
+    <div id="intake">
+      <div>
+        <h1 id="startTitle">Open a build log</h1>
+        <p>Drop a saved Lean 4 or Lake log here, or paste the output from your terminal.</p>
+        <div class="actions">
+          <button class="btn primary" id="browse" data-icon="folder">Open log</button>
+          <input type="file" id="quickFile" hidden>
+          <button class="btn" id="pasteOutput">Paste output</button>
+        </div>
+        <p class="small">UTF-8 text &nbsp; · &nbsp; .log, .txt or .md</p>
+        <p role="status" id="startStatus"></p>
       </div>
-      <h2>Drop your log here</h2>
-      <p class="small">UTF-8 text · .log, .txt or .md</p>
-      <div class="actions">
-        <button class="btn primary" id="browse" data-icon="folder">Open log</button>
-        <input type="file" id="quickFile" hidden>
-        <button class="btn" id="pasteOutput" data-icon="terminal">Paste output</button>
-      </div>
-      <p role="status" id="startStatus"></p>
-      <button class="link" id="addComparison">Compare logs or versions</button>
+      <img src="/press.svg" width="560" height="445" alt="" draggable="false">
     </div>
     <div class="startLinks">
-      <button class="link" data-examples data-icon="book">Try an example</button>
-      <a data-viewer class="link" href="#verification" data-icon="shield">View saved results</a>
+      <button class="link" data-examples>Try an example</button>
+      <button class="link" id="addComparison">Compare logs or versions</button>
+      <a data-viewer class="link" href="#verification">View saved results</a>
     </div>
-    <p class="private" data-icon="shield">Your log stays on this computer. No builds run.</p>
+    <p class="private">Your log stays on this computer. Lean Doctor doesn’t run a build.</p>
   </section>
 </main>
 

@@ -785,7 +785,8 @@ class SharedAnalysisTests(unittest.TestCase):
 
 CORE = ("workspace.py", "lean_doctor.py", "reader.py", "diagnostics.py", "triage.py", "project.py",
         "snapshots.py", "isolate.py", "lean_evidence.py", "module_evidence.py", "causes.py",
-        "declarations.py", "name_changes.py", "ui/index.html", "ui/mark.svg", "ui/style.css", "ui/app.js")
+        "declarations.py", "name_changes.py", "ui/index.html", "ui/mark.svg", "ui/press.svg",
+        "ui/style.css", "ui/app.js")
 
 
 def copy_reader(folder):

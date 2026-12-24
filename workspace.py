@@ -19,6 +19,7 @@ from causes import MAX_DEPTH, graph
 ROOT = Path(__file__).resolve().parent
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/verification.js": ("verification.js", "text/javascript"),
+          "/press.svg": ("press.svg", "image/svg+xml"),
           "/style.css": ("style.css", "text/css"), "/mark.svg": ("mark.svg", "image/svg+xml")}
 LIMIT = 32 * 1024 * 1024
 SNAPSHOT_FILES = ("lean-toolchain", "lake-manifest.json")

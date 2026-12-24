@@ -1,5 +1,19 @@
 # Changes
 
+## 1.0.1 · 24 December 2026
+
+- The reader opens in the light theme. Use the moon or sun beside Help
+  to switch themes. The logo and printer illustration work offline.
+- An orange marker connects the selected issue to its highlighted log
+  line. The build overview shows error counts by category.
+- On narrow screens, package revisions appear one above the other.
+  Short issue lists scroll with the rest of the page.
+- The [coding agent guide](ADVANCED.md#using-a-coding-agent) includes
+  a sample request, instructions for working from another folder and
+  a command for comparing saved logs.
+
+The diagnostic rules and command-line reports are unchanged from 1.0.0.
+
 ## 1.0.0 · 24 December 2026
 
 The first reader distribution focuses on one task. Given a saved failed

@@ -11,9 +11,10 @@ The Lean and Mathlib projects have not been asked to endorse it.
 
 - The Python reader, Windows launcher and local web interface are maintained
   in this project. Python and the browser are supplied by the user.
-- An AI coding agent wrote the SVG paths for the application mark, opening
-  illustration and 28 interface icons for Lean Doctor. The interface uses
-  system fonts and includes no third-party icon collection.
+- Baris supplied the bracket logo. An AI coding agent adapted it for the
+  app, drew the printer for the Lean Doctor website and wrote the interface
+  icons. The app bundles its own copy of the drawing. It uses system fonts
+  and loads no artwork from the web.
 - `example.log` demonstrates repeated errors. The update and previous
   logs, before and after snapshots and project tree are synthetic. Demo
   and Atlas illustrate a missing file and a revision change. The repeated

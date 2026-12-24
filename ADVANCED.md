@@ -138,11 +138,11 @@ It can also work from a Markdown report you supply.
 ### Run from a different project
 
 Keep Lean Doctor in its own folder. For example, if the extracted
-`lean-doctor-1.0.0` folder is beside your project, run this from the
+`lean-doctor-1.0.1` folder is beside your project, run this from the
 project folder with your saved UTF-8 log.
 
 ```sh
-python -B "../lean-doctor-1.0.0/lean_doctor.py" "build.log" --redact
+python -B "../lean-doctor-1.0.1/lean_doctor.py" "build.log" --redact
 ```
 
 Use the full path to the script if you keep it elsewhere. No server,

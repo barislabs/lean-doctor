@@ -209,7 +209,7 @@ function render(){
   $("view").focus({preventScroll:true});
   const prev=page==="log"&&earlier;
   const name=prev?baselineName:filename;
-  $("filename").innerHTML=`${icon("file")}<span title="${e(name)}">${e(name)}</span><i class="dot"></i>${plural(prev?previousLines.length:lines.length,"line")}${example?chip("Example","grey"):""}`;
+  $("filename").innerHTML=`${icon("file")}<span title="${e(name)}">${e(name)}</span><i class="dot"></i>${plural(prev?previousLines.length:lines.length,"line")}${example?'<i class="dot"></i>Example':""}`;
   $("status").innerHTML=prev?chip("Previous log","grey"):model.failed?`<span class="badge shade red">${icon("fail")}Build failed</span>`:
     model.items.length?chip("Errors found","red"):chip("Status unverified","grey");
   const incomplete=prev?model.delta.previousPartial:model.partial;
@@ -481,20 +481,13 @@ async function attachProject(picker,earlierVersion=false){
     if(id===loadID){notice.className="tone amber";notice.textContent="Folder not applied. "+err.message}
   }finally{picker.value="";choose.disabled=false}
 }
-function breakdown(){
+function breakdown(total){
   const entries=Object.entries(model.categories).sort((a,b)=>b[1]-a[1]);
-  const total=entries.reduce((n,x)=>n+x[1],0);
-  let offset=0;
-  const sections=entries.map(([type,count])=>{
-    const portion=count/total*100;
-    const dash=entries.length>1 ? portion-Math.min(1.25,portion/4):portion;
-    const item=`<circle cx="50" cy="50" r="44" class="tone ${tone(type)}" pathLength="100" stroke-dasharray="${dash} ${100-dash}" stroke-dashoffset="${-offset}"/>`;
-    offset+=portion;return item;
-  }).join("");
   return `<div class="metric breakdown">
-    <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true">${sections||'<circle cx="50" cy="50" r="44" class="grey tone"/>'}</svg>
-      <div><strong>${total}</strong><small>error line${total===1?"":"s"}</small></div></div>
-    <div><div class="heading">Error breakdown</div><div class="legend">${entries.map(([type,n])=>`<div><i class="${tone(type)}"></i>${e(type)} <b>${n}</b></div>`).join("")||"No error lines recognised"}</div></div>
+    <div class="heading">Error lines by category</div>
+    <div class="legend">${entries.map(([type,n])=>`
+      <span>${e(type)}</span><svg aria-hidden="true"><rect width="${100*n/total}%" height="100%"/></svg><b>${n}</b>
+    `).join("")}</div>
   </div>`;
 }
 function overview(){
@@ -505,7 +498,7 @@ function overview(){
   const versions=c?`${code(shortVersion(c.tools[0]))}${icon("arrow")}${code(shortVersion(c.tools[1]))}`:"Log comparison";
   return `<details class="panel overview"><summary>${icon("pulse")} Build overview <span>${title}</span></summary>
     <div class="summary">
-    ${total?breakdown():""}
+    ${total?breakdown(total):""}
     ${c||d?`<button class="metric" id="versions"><span class="heading">${icon("branch")}Update changes${icon("jump","jump")}</span>
       <span class="row big">${versions}</span>
       <span class="chips muted">${c?.packages ? packCounts(c.packages) : c?"Package comparison unavailable":plural(d.current.length,"current-only error")}</span>
@@ -605,9 +598,9 @@ function renderIssues(searchChanged=false){
       rel?.parent&&item.occurrences.length===1?chip("Linked","purple"):
       item.check&&leads.length?chip("Separate","grey"):"";
     return `<button class="issue" data-index="${i}" title="${e(item.title)}">
-      <span class="tile shade ${tone(item.category)}">${icon(types[item.category]?.[1]||"info")}</span>
+      <span class="issueIcon">${icon(types[item.category]?.[1]||"info")}</span>
       <span class="grow"><strong>${e(name)}</strong><small>${sub.includes(" · Line ")? "":`Line ${start.line} · `}${e(sub)}</small></span>
-      ${badge}${item.occurrences.length>1?`<span class="count">${item.occurrences.length}</span>`:""}${icon("chev","chev")}</button>`;
+      ${item.occurrences.length>1?`<span class="count" title="Occurrences">×${item.occurrences.length}</span>`:""}${badge}${icon("chev","chev")}</button>`;
   }).join("")||'<p class="blank">No matching issues</p>';
   $("issues").onclick=ev=>{
     const button=ev.target.closest("button");
@@ -662,7 +655,7 @@ function diagnosis(occ,item){
   const rows=children.map(child=>{
     const via=lead.imports[child]||n;
     const desc=lead.exit_line?"Tool exit":lines[child-1].replace(/^.*?error:\s*/,"").replace(/:\s*bad import .+$/,"");
-    return `<button data-issue="${child}" title="${e(lines[child-1])}">${icon("branch")}<span>Line ${child}</span>
+    return `<button data-issue="${child}" title="${e(lines[child-1])}"><span>Line ${child}</span>
       ${code(desc)}<small>via ${via}</small>${icon("chev")}</button>`;
   }).join("");
   const label=lead?.exit_line?"Possible follow-on":refs.length===1?"Possible import link":`Possible import cascade · ${refs.length} errors`;
@@ -684,7 +677,7 @@ function diagnosis(occ,item){
     ${isFirst&&first.demoted?`<p class="conflictNote">The selected project differs from the earlier lead. ${jump(first.demoted,"Review conflict")}</p>`:""}
     ${action||back?`<div class="insight ${differs?"conflict":""}">
       ${isFirst?firstSource(first):""}
-      ${action?`<strong>${icon("pulse")}Next check</strong><p>${e(action)}</p>`:""}
+      ${action?`<strong>Next check</strong><p>${e(action)}</p>`:""}
       ${rows?`<details ${children.length<=3?"open":""}><summary>${label}</summary><div class="chain">${rows}</div></details>`:""}
       ${back?`<div class="chips">${back}</div>`:""}</div>`:""}`;
 }
@@ -854,10 +847,11 @@ function changesView(){
       <div class="row">${code(c.tools[0]||"Unavailable")}${icon("arrow")}${code(c.tools[1]||"Unavailable")}</div>
       ${c.problems.map(p=>`<div class="tone amber">${e(p)}</div>`).join("")}</div>
       <div class="panel"><div class="panelHead"><h2>Package changes</h2><div class="chips">${c.packages?packCounts(c.packages):"Unavailable"}</div></div>
-      ${c.packages?.length?`<div class="tableWrap"><table><thead><tr><th>Package</th><th>Status</th><th>Before</th><th>After</th></tr></thead>
+      ${c.packages?.length?`<div class="tableWrap"><table class="packages" aria-label="Package changes"><thead><tr><th>Package</th><th>Status</th><th>Before</th><th>After</th></tr></thead>
       <tbody>${c.packages.map(p=>`<tr><td>${e(p.name)}<small>${e(p.fields.join(", "))}</small></td>
       <td>${chip(p.status,{Added:"mint",Removed:"red",Changed:"blue"}[p.status])}</td>
-      <td>${cell(p.old)}</td><td>${cell(p.new)}</td></tr>`).join("")}</tbody></table></div>`:
+      <td><span class="columnLabel" aria-hidden="true">Before</span>${cell(p.old)}</td>
+      <td><span class="columnLabel" aria-hidden="true">After</span>${cell(p.new)}</td></tr>`).join("")}</tbody></table></div>`:
       `<p class="blank">${c.packages?"No tracked package changes":"Check both manifests."}</p>`}
       <div class="pad small">Local paths are compared as text. A changed package alone cannot establish the cause of a failure.</div></div>`:
     `<div class="panel pad"><h2>Compare project versions</h2><p class="muted">Add the previous and current lean-toolchain and lake-manifest.json files.</p>${inputButton}</div>`}
@@ -992,8 +986,15 @@ $("stop").onclick=async()=>{
     document.body.innerHTML='<main class="wrap"><h1 class="mast">Lean Doctor stopped</h1><p>You can close this tab. Open Lean Doctor.cmd to start again.</p></main>';
   }catch{$("stop").textContent="Server unavailable"}
 };
-$("theme").onclick=()=>{$("theme").innerHTML=icon(document.documentElement.classList.toggle("light")?"moon":"sun")};
-$("theme").innerHTML=icon("sun");
+function showThemeAction(){
+  const dark=document.documentElement.classList.contains("dark");
+  const button=$("theme");
+  button.innerHTML=icon(dark?"sun":"moon");
+  button.title=dark?"Switch to light theme":"Switch to dark theme";
+  button.setAttribute("aria-label",button.title);
+}
+$("theme").onclick=()=>{document.documentElement.classList.toggle("dark");showThemeAction()};
+showThemeAction();
 for(const el of document.querySelectorAll("[data-icon]")) el.insertAdjacentHTML("afterbegin",icon(el.dataset.icon));
 for(const dialog of [$("importDialog"),$("examplesDialog")]) dialog.oncancel=cancelInput;
 for(const el of document.querySelectorAll("[data-close]")) el.onclick=()=>{
