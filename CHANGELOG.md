@@ -2,7 +2,7 @@
 
 ## 1.0.2 · 24 December 2026
 
-The lower orange square now forms a speech bubble. Together the two squares recall the colon in a source location such as `First.lean:12:4`. The app icon and printer illustration share the updated mark.
+The app icon and printer illustration now use the same speech bubble logo.
 
 The reader, diagnostic rules and command-line reports are unchanged from 1.0.1.
 

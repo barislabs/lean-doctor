@@ -131,9 +131,10 @@ Run `python -B lean_doctor.py --help` for the other input options.
 
 ## Using a coding agent
 
-Try the [sample request](README.md#for-coding-agents) first. A coding
-agent needs shell access and Python 3.10 or later to run the reader.
-It can also work from a Markdown report you supply.
+[Copy the setup prompt](README.md#try-with-your-agent) and add “Show me a demo”
+to try the sample log. The agent needs download access and permission to run
+Python 3.10 or later. If it cannot run commands, open Lean Doctor yourself
+and share a reviewed excerpt from **Export report**.
 
 ### Run from a different project
 

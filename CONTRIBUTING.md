@@ -1,7 +1,7 @@
 # Contributing to the reader
 
-The 1.0 scope is frozen. Prioritise reproducible reader errors, privacy,
-accessibility and documentation corrections.
+For 1.0, we welcome reproducible bug reports, privacy and accessibility
+fixes, and documentation corrections. New features are on hold.
 
 ## Licence and credits
 
@@ -24,7 +24,7 @@ notices.
    Keep saved logs inert and analysis local. Use Python 3.10-compatible
    standard-library code.
 4. Run the checks below from the reader directory. For interface changes,
-   also follow the [browser walkthrough](README.md) with the example and
+   also follow the [browser walkthrough](README.md#open-a-log-yourself) with the example and
    a separate synthetic log. Check keyboard return and the redacted export.
 5. Describe the observed behaviour, the fix, the commands and environments
    tested and any remaining uncertainty. Credit any external material and

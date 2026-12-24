@@ -2,10 +2,9 @@
 
 Baris Ari · BarisLabs · [Project notice](NOTICE) · [Apache 2.0](LICENSE)
 
-Baris directed the project and set its scope. AI coding agents assisted
-with implementation, documentation, regression tests and evaluation.
-Lean Doctor is an independent tool for reading saved Lean and Lake output.
-The Lean and Mathlib projects have not been asked to endorse it.
+Lean Doctor is an independent BarisLabs project led by Baris Ari.
+AI coding agents assisted with implementation, documentation,
+regression tests and evaluation.
 
 ## What accompanies the reader
 
