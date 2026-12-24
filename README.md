@@ -6,7 +6,7 @@
 
 **A local reader for failed Lean 4 and Lake builds**
 
-[Download 1.0.1](https://github.com/barislabs/lean-doctor/releases/download/v1.0.1/lean-doctor-1.0.1.zip) · [Website](https://barislabs.github.io/lean-doctor/) · [For coding agents](#for-coding-agents) · [Guide](ADVANCED.md) · [Report a bug](https://github.com/barislabs/lean-doctor/issues/new)
+[Download 1.0.2](https://github.com/barislabs/lean-doctor/releases/download/v1.0.2/lean-doctor-1.0.2.zip) · [Website](https://barislabs.github.io/lean-doctor/) · [For coding agents](#for-coding-agents) · [Guide](ADVANCED.md) · [Report a bug](https://github.com/barislabs/lean-doctor/issues/new)
 
 Python 3.10+ &nbsp; / &nbsp; Standard library &nbsp; / &nbsp; Apache 2.0
 
@@ -21,13 +21,13 @@ in the terminal. You can use either without installing Lean or Docker.
 report in one command. [Try the bundled log](#for-coding-agents) before
 giving it access to your project. No plugins or Python packages to install.
 
-[![The missing file in a sample Lake log, two linked import failures and a separate type mismatch](https://raw.githubusercontent.com/barislabs/lean-doctor/gh-pages/reader.png?v=1.0.1)](https://barislabs.github.io/lean-doctor/reader.png?v=1.0.1)
+[![The missing file in a sample Lake log, two linked import failures and a separate type mismatch](https://raw.githubusercontent.com/barislabs/lean-doctor/gh-pages/reader.png?v=1.0.2)](https://barislabs.github.io/lean-doctor/reader.png?v=1.0.2)
 
 [Dark theme](https://barislabs.github.io/lean-doctor/reader-dark.png) · [Mobile view](https://barislabs.github.io/lean-doctor/reader-mobile.png)
 
 ## Quick start
 
-Download and extract the [release ZIP](https://github.com/barislabs/lean-doctor/releases/download/v1.0.1/lean-doctor-1.0.1.zip).
+Download and extract the [release ZIP](https://github.com/barislabs/lean-doctor/releases/download/v1.0.2/lean-doctor-1.0.2.zip).
 With Python 3.10 or later installed, open the extracted folder.
 
 On Windows double-click [Lean Doctor.cmd](Lean%20Doctor.cmd). On any
@@ -114,7 +114,7 @@ Check the original output and review redactions before sharing a report.
 ## More help
 
 - [Project checks, coding agents and Windows encoding](ADVANCED.md)
-- [What changed in 1.0.1](CHANGELOG.md)
+- [What changed in 1.0.2](CHANGELOG.md)
 - [Project and example credits](ATTRIBUTION.md)
 - [Running the tests and contributing](CONTRIBUTING.md)
 - [Example bug report](BUG_REPORT.md)
