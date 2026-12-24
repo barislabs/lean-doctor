@@ -47,7 +47,7 @@
     <path stroke-width="1.4" fill="#ff8b48" d="M11 10h31v31H11z"/>
     <path d="M16 16h21v19H16z"/>
     <path stroke="white" fill="none" stroke-width="1.8" d="M23 19h-3v13h3m7 0h3V19h-3"/>
-    <path stroke="#ff6300" d="M26.5 21v3m0 3v3"/>
+    <path fill="#ff6000" stroke="none" d="M25 20h3v3h-3z M25 25h3v3l-2 2.5h-1.75L26 28h-1z"/>
     <path d="M53 11h184v30H53z"/>
     <path fill="#6d6d6f" d="M60 16h170v8H60z"/>
     <use xlink:href="#four" x="252" y="13"/>

@@ -70,6 +70,10 @@ code { font: .95em/1.5 var(--mono); overflow-wrap:anywhere }
 .chapter { display:grid; grid-template-columns:32% 1fr; gap:8%; padding:72px 0; border-bottom:1px solid var(--rule) }
 .chapter>div { max-width:680px; text-wrap:pretty }
 .preface h2 { margin-bottom:24px }
+.screen { display:block; max-width:520px; margin:24px 0 10px; cursor:zoom-in }
+.screen img { display:block; width:100%; height:auto; border:1px solid var(--rule) }
+.screen:hover img { border-color:var(--accent) }
+.screens { font-size:15px; word-spacing:.08em }
 .preface p { color:#43454b }
 .chapter h3:first-child { margin-top:0 }
 .chapter p+p,.papers { margin-top:1em }
