@@ -7,3 +7,4 @@ document.querySelectorAll('.start,.cap button').forEach(button=>{
  catch{full.open=true;const range=document.createRange();range.selectNodeContents(promptText);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);full.scrollIntoView();full.before(status);status.textContent='Prompt selected. Use Copy on your device, then paste into your agent.'}
  }
 })
+document.querySelector('a[href="#full"]').addEventListener('click', () => { full.open = true; });

@@ -76,7 +76,7 @@ code { font: .95em/1.5 var(--mono); overflow-wrap:anywhere }
 .screens { font-size:15px; word-spacing:.08em }
 .preface p { color:#43454b }
 .chapter h3:first-child { margin-top:0 }
-.chapter p+p,.papers { margin-top:1em }
+.chapter p+p { margin-top:1em }
 h3,figcaption { font-weight:bold; font-size:23px; letter-spacing:-.035em; margin:1.6em 0 .6em }
 pre { margin:16px 0; padding:16px 20px; background:#e7e7e4; white-space:pre-wrap; line-height:1.4 }
 figcaption { margin-top:0; line-height:1.16 }
@@ -91,9 +91,6 @@ figure { margin-bottom:26px }
 .bar { height:14px; background:var(--ink) }
 .output { width:19.62%; background:var(--accent) }
 .method { color:var(--grey); font-size:15px }
-.papers a { display:grid; grid-template-columns:auto 1fr auto; gap:20px; padding:12px 0; border-top:1px solid var(--rule); text-decoration:none }
-.papers a:hover span { text-decoration:underline; text-decoration-color:var(--accent) }
-.papers small { color:var(--grey); font:15px/1.75 var(--mono) }
 footer { padding:28px 0 40px }
 @media(max-width:1100px) {
   .wrap { width:92% }
@@ -135,8 +132,6 @@ footer { padding:28px 0 40px }
   .listing { font-size:clamp(15px,2.8vw,16px); margin-inline:-8px }
   .line { gap:10px; padding:4px 4px 4px 0 }
   .line span { width:1.75em }
-  .papers a { gap:3px 10px; grid-template-columns:1fr auto }
-  .papers small { grid-column:1/-1 }
   footer { flex-wrap:wrap; gap:12px 20px; font-size:14px }
   footer span { width:100% }
 }
@@ -170,6 +165,9 @@ footer { padding:28px 0 40px }
 
 summary { cursor:pointer; text-decoration:underline; text-underline-offset:.2em }
 [hidden] { display:none !important }
-#research h3 code { font-size:inherit }
+#research article + article { border-top:1px solid var(--rule); padding-top:24px; margin-top:24px }
+#research h3 { margin-top:0 }
+#research .sources { font-size:15px; margin-top:10px }
+@media(max-width:900px){.studies{margin-top:32px}}
 @media(max-width:480px){nav{column-gap:10px;font-size:13px}}
 @media(max-width:360px){nav{column-gap:8px;font-size:12px}}
